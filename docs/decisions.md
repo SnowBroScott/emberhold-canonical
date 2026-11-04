@@ -13,6 +13,20 @@ STATUS: [LOCKED / DRAFT / NOTED / SUPERSEDED / DECLINED]
 ```
 
 ---
+DECISION: The timezone heal is LOCKED. "Today" follows the household's timezone, not the device's, and it held while the family was in São Paulo.
+DATE: 2026-11-04
+WHY: The heal was DRAFT pending proof from a non-Pacific device. Scott was in São Paulo for the whole Brazil trip; asked twice (10-08, 10-13), answered 11-04: the family opened Emberhold there and, as Scott remembers it, "today" was right. Locked on that recollection rather than waiting for another trip, because the cost of being wrong is one visible bug that reopens this entry, and the cost of waiting is an indefinitely open DRAFT for a fix that appears to work. REOPEN TRIGGER: any report of a wrong "today," a bounty landing on the wrong day, or a week boundary misfiring for a household outside Pacific time. The first non-Pacific beta household is the natural second test.
+REPLACES: The DRAFT status of the timezone heal
+STATUS: LOCKED
+
+---
+
+DECISION: The current wall tablet is not installed as a PWA from Chrome proper. Scott believes the tablet's Android version (14) is the cause.
+DATE: 2026-11-04
+WHY: Asked 10-13, answered 11-04. The tablet is a low-cost device. The cause is unconfirmed: Android 14 is recent enough that the OS version alone is an unlikely blocker; a vendor-modified or Go-edition Chrome is the more likely suspect (inference, not verified). Constrains future work: wall mode must keep working when run in a browser tab rather than as an installed app, and a beta household with a cheap tablet may hit the same wall. To confirm: the tablet's Android build and Chrome version from Settings.
+REPLACES: Nothing — new decision
+STATUS: NOTED
+---
 DECISION: Lists get one input, not two. The add bar becomes the search: typing filters the list live, enter or "+" adds the item, zero matches says so in a line, and the destination section stays visible while typing. The separate search bar goes away. The bar is made clearly the main control on the page without becoming a banner.
 DATE: 2026-10-14
 WHY: The 10-14 glass check of "Add [search text]" surfaced three findings: no indicator of what the search did, unclear section logic (the item landed in a section picker hidden during search), and no search on small lists. jAIne's first fixes were a two-line copy patch (a zero-match line, the destination on the button) and keeping the small-list threshold because "on 21 items your eyes are the search." Scott rejected the threshold: a gesture that works on one list and vanishes on the next is a re-learning moment that feels bad. One input removes all three findings at once: the bar already exists on every list, the list visibly narrowing is the indicator, and the section picker sits beside it. Scott then judged the bottom bar not prominent enough. jAIne's read of the screenshot: the section picker takes about 40% of the bar and truncates, squeezing the input, so the fix is rebalancing (input full-width, destination as a slim tappable line above it, placeholder "Find or add…", the paste-a-list hint moved to the zero-match line), not enlarging. REJECTED: search only on large lists (inconsistent gesture); the two-line copy fix (patched a symptom the merge removes); a bigger version of the current bar (scales up the cramped input). Top versus bottom position is not decided and sits in parking-lot OPEN DECISIONS; jAIne leans bottom for thumb reach.
