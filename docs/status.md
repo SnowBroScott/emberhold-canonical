@@ -1,11 +1,15 @@
 # Status
 **Where the build is and what's left.** The single status board.
 
-Last session: **2026-10-17** — *the catch-up close.* **Two sessions never reached canon, and this one folds them in.** The 10-12 status close-out was written and never committed (the decisions and the copy inventory were). The 10-13/14 screen-validation pass never closed at all. **Nothing was lost; the board was simply wrong in Scott's favor: more is verified than it claimed.**
+Last session: **2026-12-06** — *the email domain session.* **Critical path #1 finally moved, and most of it moved in one sitting.** theemberhold.com's DNS is on Cloudflare (registration stays at Porkbun) and the site never went down. hello@ and scott@theemberhold.com deliver to Scott's hub, tested over the real internet route. Resend is verified for the domain. **Lovable Emails is set up for auth email from noreply@notify.theemberhold.com and is verifying.** The plan changed mid-session: on Lovable Cloud, auth email can't go through Resend, so Resend took over the signup-ping job instead. **What's left of #1 needs Lovable agent runs:** branded auth templates, the signup ping, and the six-provider test. **This was also the first session where jAIne drove the vendor dashboards herself** (Porkbun, Cloudflare, Google Admin, Resend, Lovable) in the built-in browser, with Scott on sign-ins, secrets and approvals. DRAFT in decisions.
+
+**Status was stale at open, and this close reconciles it.** The board last closed 10-17. decisions.md has 11-04 entries the board never folded in: **the timezone heal is LOCKED** (São Paulo, by Scott's recollection), and **the wall tablet is NOTED as not installed as a PWA from Chrome proper.** Also found in the app: a **"Dungeons link test (temporary)"** section added 11-28 at the bottom of the You tab. It's still live and should come out.
+
+Prior session: **2026-10-17** — *the catch-up close.* **Two sessions never reached canon, and this one folds them in.** The 10-12 status close-out was written and never committed (the decisions and the copy inventory were). The 10-13/14 screen-validation pass never closed at all. **Nothing was lost; the board was simply wrong in Scott's favor: more is verified than it claimed.**
 
 **What the 10-13/14 pass closed on the glass:** the weekly recap (watched on the wall, **May approved**), chips on every profile's Board (Keepers included), the fire thresholds, hero clips on the wall tablet (Mia's edges pass), the wall tile's resting replay, and Lists "Add [search text]". **Both unreported 10-08 prompts ran.** **What it opened:** test data counting in live totals, a duplicate Quick Add on Mia's bar, and a Lists redesign (one input, not two).
 
-**The critical path has not moved since 10-08. Nine days.** The email domain session is still #1.
+**The critical path moved 12-06 for the first time since 10-08.** #1 is mostly done; what remains waits on a domain verifying and one bundled Lovable prompt.
 
 Prior session: **2026-10-14** — *the screen-validation pass* (opened 10-13). See above.
 Prior session: **2026-10-12** — *the open-only session.* Charter move to `session-protocol.md` (decision LOCKED same day). Status verified against the repo. The "adult" grep report turned out to have come back as a full copy inventory, now in `docs/archive/copy-inventory.md`.
@@ -31,7 +35,7 @@ Key: ✅ DONE (verified) · 🟡 PENDING VERIFY · ⬜ OUTSTANDING · 🅿️ PA
 
 **A free closed beta needs a short true privacy policy, an auth email that reaches the inbox, and PostHog so day 8 is visible.** Stripe, refunds, tax and the entitlement write come after the beta reports.
 
-**10-08 was off the critical path on purpose, and 10-12 through 10-17 moved nothing on it.** Validation and doc catch-up are honest work, but they are not the beta. **The next Emberhold session is the email domain session, by default, unless Scott names something else.**
+**10-08 was off the critical path on purpose; 10-12 through 10-17 moved nothing on it; 12-06 moved #1 most of the way.** **The next Emberhold session finishes #1 with one bundled Lovable prompt (auth templates + signup ping) once notify.theemberhold.com shows verified, then the six-provider test. After that, #2 privacy policy.**
 
 *From 10-08:* Scott was itchy to build after five weeks away, and the reel was chosen because it aims directly at Gate E's question: *does a family open the app on day 8?* It gives a kid a reason to open the app that is not "a chore is waiting." **It is a retention feature built before strangers arrive, which the fence would normally forbid. The justification is that it is the only fence-adjacent idea that serves the beta instead of competing with it.** The critical path did not move today, and it is next.
 
@@ -51,14 +55,31 @@ Key: ✅ DONE (verified) · 🟡 PENDING VERIFY · ⬜ OUTSTANDING · 🅿️ PA
 
 | # | Item | Blocks |
 |---|---|---|
-| **1** | **⬜ THE EMAIL DOMAIN SESSION.** One session, two payoffs. Pick a provider, verify theemberhold.com with SPF, DKIM and DMARC at the registrar (Scott's step), **point auth email at the new provider (the step people forget)**, and add a signup ping to Scott when a row lands in `beta_signups`. **Verify by sending to an account at each of the six providers, especially the one that spams today.** A new domain has no reputation; expect a stretch of warm-up. | Gate B. Every stranger signup. Cold recruitment. |
+| **1** | **🟡 THE EMAIL DOMAIN — MOSTLY DONE 12-06.** ✅ DNS on Cloudflare · ✅ receiving (hello@ / scott@theemberhold.com → hub) · ✅ Resend domain verified · 🟡 **Lovable Emails for auth, sender noreply@notify.theemberhold.com, domain verifying** · ⬜ **branded auth templates + the `beta_signups` ping via Resend: one bundled Lovable prompt** · ⬜ **the six-provider test, especially the one that spams today.** A new domain has no reputation; expect warm-up. | Gate B. Every stranger signup. Cold recruitment. |
 | **2** | **⬜ A SHORT PRIVACY POLICY THAT IS TRUE.** Must name `flock.js`. Beta-grade. The `/welcome` safety section already makes true claims; the policy should match it. | The beta. |
 | **3** | **⬜ POSTHOG.** Day 8 is unmeasurable without it. **The reel is now the first habit feature whose effect we would want to see in the numbers.** | Gate E's exit criterion. |
-| **4** | **🟡 THE LANDING PAGE.** Plumbing safe as of today, copy live. **Shareable with friends-of-friends now. Not with cold strangers until #1 lands.** | Recruitment. |
+| **4** | **🟡 THE LANDING PAGE.** Plumbing safe as of today, copy live. **Shareable with friends-of-friends now. Not with cold strangers until auth email from theemberhold.com passes the six-provider test.** | Recruitment. |
 
 **Off the critical path since 09-25:** ✅ backups (two exports exist) · ✅ the hearth panel five-member bug (fixed 09-30) · ✅ Android install.
 
 ---
+
+## ✅ SHIPPED — 2026-12-06 — THE EMAIL DOMAIN SESSION
+
+**DNS moved to Cloudflare with zero downtime.** Porkbun keeps the registration; nameservers are `chris` and `melinda.ns.cloudflare.com`. Before switching, jAIne inventoried all ten Porkbun records and rebuilt the zone by hand.
+- **Kept:** A `@` and `www` → 185.158.133.1 (Lovable), **set to DNS only.** Cloudflare's import had them proxied, which would have broken Lovable's certificate issuance. Also kept: both `_lovable` verification TXTs and both `_acme-challenge` TXTs.
+- **Dropped:** the Porkbun parking wildcard (`*` → uixie.porkbun.com), the forwarding MX and SPF (no forwarding rules existed), and an old root URL forward to a Link-in-Bio page that the A record had already overridden.
+- **Verified:** Lovable showed the domain Active, www included, after the switch. The registry had 0 DNSSEC records, so the switch carried no outage risk.
+
+**Receiving works.** theemberhold.com is a **Google Workspace user alias domain** on the draperhold.com Workspace: free, no extra seat. The `hello` alternate email already existed on Scott's user, so **hello@ and scott@theemberhold.com both land in scott@draperhold.com.** The records are MX `smtp.google.com` (priority 1), apex SPF `include:_spf.google.com`, and a Google verification TXT. **Tested from scottdraper83@gmail.com over the real route.** A self-send from the hub proves nothing, because Gmail doesn't file a second copy.
+
+**Resend domain verified.** It sends through `send` and `rsend` CNAMEs plus DKIM at `resend._domainkey`, in us-east-1, with tracking off and receiving deliberately not enabled (that would take the apex MX away from Google). **Its job is now app-sent mail, starting with the `beta_signups` ping.** One sending-only API key was made. It never passed through jAIne; it goes into Lovable Secrets when the ping is built.
+
+**DMARC:** `v=DMARC1; p=none; rua=mailto:hello@theemberhold.com`. Monitor only. Tighten after warm-up, once real sends are clean.
+
+**Lovable Emails is set up for auth.** It sends from `noreply@notify.theemberhold.com`, and `notify.` is delegated to `ns3`/`ns4.lovable.cloud` with an `_lovable-email` TXT. **Lovable's email setup auto-sent an agent message** ("Set up email infrastructure…") when "I've added these records" was clicked. It reported nothing to install and no code changes. The usage chart shows no Build credits for Dec 6. **The domain was verifying at close.**
+
+**The plan changed during the session.** The planning chat had Resend carrying auth email. Lovable's docs say Cloud auth email goes through Lovable Auth only, so the Resend connector can't carry it. Resend moved to app-sent mail. See decisions.
 
 ## ✅ VERIFIED ON THE GLASS — 2026-10-13/14
 
@@ -193,8 +214,11 @@ The 07-31 sweep searched "Parent" and "Kid" and missed four "adult" strings: the
 - 🟡 **Test or real: Mia's +3 in the verified week?** One-word answer from Scott.
 - 🟡 **IS QUICK ADD HOUSEHOLD-WIDE BY DESIGN?** One-word answer from Scott; decides whether Mia's bar is a fix or just a duplicate.
 - 🟡 **THE UNREQUESTED PACKAGE UPDATE.** Lovable applied a "routine security update" mid-session without being asked. **Which packages, which versions, and whether it went through bun and `bun.lock` were requested and never reported.** Re-run `bun audit` against the 08-02 baseline.
-- 🟡 **THE TIMEZONE HEAL — DRAFT until proven from a non-Pacific device.** **Scott was in São Paulo for the whole trip.** Did anyone open Emberhold there, and was "today" right? If so, it is a free LOCKED. *(Asked again 10-13, still unanswered.)*
-- 🟡 **THE PHONE BOARD'S CAMPAIGNS** · **THE `series_id` BACKFILL COUNT** · **🔴 THE THREE RENAME COMMITS (08-03)** · **THE WALL TABLET INSTALL** from Chrome proper *(asked 10-13, unanswered)*.
+- ✅ **THE TIMEZONE HEAL — LOCKED 11-04** (decisions.md). The family used it in São Paulo and "today" was right, by Scott's recollection. **Reopens on any wrong "today" from a non-Pacific household.**
+- 🟡 **notify.theemberhold.com VERIFIED in Lovable → More → Emails.** A dashboard look, no credits. When it shows verified, fire the bundled prompt.
+- 🟡 **THE "DUNGEONS LINK TEST (TEMPORARY)" SECTION** is still at the bottom of the You tab (added 11-28). Remove it, ideally inside the bundled prompt.
+- 🟡 **"2 CRITICAL FINDINGS" BANNER** in the Lovable project. **Unreviewed. Do not "Fix all."** Read the two findings first; a bulk auto-fix on a security surface breaks the auto-accept-off rule.
+- 🟡 **THE PHONE BOARD'S CAMPAIGNS** · **THE `series_id` BACKFILL COUNT** · **🔴 THE THREE RENAME COMMITS (08-03)** · **THE WALL TABLET INSTALL** — *NOTED 11-04: not installed from Chrome proper; Scott suspects Android 14, jAIne suspects a vendor Chrome. Wall mode must keep working in a browser tab.*
 - 🟡 **THE MONTHLY ROLL BRANCH.** September 1 and October 1 passed unobserved; last-done dates are the passive evidence.
 - 🟡 **The wall's `logActivity` sits in `mutationFn`, not `onSuccess`.** One line.
 - 🟡 `/create?recurring=true` direct-URL half · `Testing retired` stays retired · the ember progress trail · Phaeaz cold-account retest · min password length 6→8 · signup glass checks #2 and #3.
@@ -204,7 +228,7 @@ The 07-31 sweep searched "Parent" and "Kid" and missed four "adult" strings: the
 
 ## ⬜ OPEN — the next work, in order
 
-- ⬜ **THE EMAIL DOMAIN SESSION.** Critical path #1.
+- 🟡 **THE EMAIL DOMAIN.** Critical path #1, mostly done 12-06. Left: verification, one bundled Lovable prompt (auth templates + Resend signup ping + remove the Dungeons test links), the six-provider test. **Dungeons needs its own email subdomain** (see parking-lot OPEN DECISIONS).
 - ⬜ **THE PRIVACY POLICY.** Critical path #2.
 - ⬜ **POSTHOG.** Critical path #3.
 - ⬜ **THE TROPHY CARD.** LOCKED in principle. One saveable card per member per week, phone only, free. **The recap has verified, so it is unblocked.** 10-13: its natural home may be the tapped-member dashboard in the recap redesign. **Fold the two; don't build it twice.**
@@ -243,6 +267,9 @@ The 07-31 sweep searched "Parent" and "Kid" and missed four "adult" strings: the
 **Accepted with a condition:** 🔵 **`public.system_flags`** — narrow the read policy before the first non-public or non-boolean flag lands. A Gate C precondition.
 
 **Real, open:**
+- ⬜ **THE "2 CRITICAL FINDINGS" BANNER (seen 12-06).** Unreviewed. Read before acting; never "Fix all" blind.
+- ⬜ **TWO NEW THIRD PARTIES FOR THE PRIVACY POLICY:** Resend and Lovable Emails now handle email. Both get named next to `flock.js` (and fal.ai once it's automated).
+- 🔵 **DNS control moved to Cloudflare (12-06).** Domain verification was done by hand everywhere: Google, Resend and Lovable all offered OAuth through Entri to edit Cloudflare, and all three were declined. **No third party holds write access to the zone.**
 - ⬜ **🔴 THE SERVICE WORKER IS A SECURITY SURFACE.** It caches nothing. **Future caching must never cache a response carrying an Authorization header.**
 - ⬜ **fal.ai is a new third party.** Today it only receives illustrated avatar images and prompts, by hand. **When generation is automated, the API key lives server-side only, the callback is verified, and fal is named in the privacy policy beside `flock.js`.** No names, no photos of anyone, ever.
 - ⬜ **`beta_signups` has no rate limit.** The honeypot stops form bots, not direct posts. Fine at this scale.
@@ -263,6 +290,11 @@ The 07-31 sweep searched "Parent" and "Kid" and missed four "adult" strings: the
 ---
 
 ## 🔵 THE BUILD MODEL
+
+- **A VENDOR BUTTON CAN FIRE AN AGENT RUN. (NEW — 12-06.)** "I've added these records" in Lovable's email setup sent a chat message to the agent with no warning. **Before clicking through a Lovable setup flow, assume it may spend credits.**
+- **A SELF-SENT TEST PROVES NOTHING. (NEW — 12-06.)** Mail from the hub to its own alias lands in Sent only. **Test mail routing from an outside account.**
+- **READ THE PLATFORM'S DOCS BEFORE THE PLATFORM'S SETTINGS PAGE. (NEW — 12-06.)** The plan assumed Resend could carry auth email; on Lovable Cloud it can't. One search changed the architecture before any wrong wiring went in.
+- **A LAZY-LOADED PAGE CAN READ AS ABSENT. (NEW — 12-06.)** jAIne said the `hello` alias wasn't saved because the section hadn't loaded yet; Scott's screenshot showed it. **"Not found" on a dynamic page is a hypothesis.**
 
 - **A CLOSE-OUT THAT IS NEVER COMMITTED IS A CLOSE-OUT THAT NEVER HAPPENED. (Third time — 10-12.)** The 10-12 status file was written and delivered and never pushed. Then 10-14 never closed at all. **Every session open already checks status against the repo; that check caught this one. Keep running it.**
 - **A VERIFY ASK IS LITERAL STEPS. (NEW — 10-13.)** Scott asked twice, "what am I checking?" "Confirm the leak check" is intent; "tap the chip, watch the reel, is any bounty one Mia couldn't see?" is a check. **Write verify asks as numbered taps with a pass line.**
@@ -297,6 +329,7 @@ The 07-31 sweep searched "Parent" and "Kid" and missed four "adult" strings: the
 
 ## ✅ EARLIER — SHIPPED (compressed; git owns the detail)
 
+- **2026-12-06** — the email domain session. DNS to Cloudflare, receiving via Workspace alias domain, Resend verified, Lovable Emails set up for auth (verifying). jAIne drove the dashboards. Status reconciled with the 11-04 decisions.
 - **2026-10-17** — the catch-up close. Folded the uncommitted 10-12 close and the never-closed 10-14 pass into canon.
 - **2026-10-13/14** — the screen-validation pass. Weekly recap verified with the family (May approved); chips on every Board; thresholds; hero clips on the wall; wall tile replay; Lists add. Lists one-input redesign DRAFT. Recap-as-ceremony parked.
 - **2026-10-12** — the open-only session. Charter move to `session-protocol.md`, LOCKED same day. Copy inventory found and archived.
