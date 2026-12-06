@@ -13,6 +13,25 @@ STATUS: [LOCKED / DRAFT / NOTED / SUPERSEDED / DECLINED]
 ```
 
 ---
+DECISION: theemberhold.com email architecture. DNS on Cloudflare, registration stays at Porkbun. Receiving through a Google Workspace user alias domain, so hello@ and scott@theemberhold.com land in scott@draperhold.com. Emberhold auth email through Lovable Emails from noreply@notify.theemberhold.com, with notify delegated to Lovable's nameservers. Resend, verified on the same domain, carries app-sent mail, starting with the beta_signups ping. DMARC p=none, reports to hello@.
+DATE: 2026-12-06
+WHY: The 12-06 planning chat chose Resend for auth email, assuming auth could point at any SMTP provider. Lovable's docs settled it mid-session: on Lovable Cloud, authentication email goes through Lovable Auth only, and the Resend connector is for marketing and app mail. So the job split instead of fighting the platform. Lovable Emails owns auth, and Resend owns everything the app sends itself. Receiving went to the existing Workspace as an alias domain: free, no seat, and the hub already exists. Brevo was the named fallback for Resend and was never needed. Every vendor (Google, Resend, Lovable) offered OAuth through Entri to edit Cloudflare directly. All three were declined, and records were added by hand, so no third party holds write access to the zone. Resend's receiving was not enabled, because it would take the apex MX from Google. DMARC starts at p=none because a new domain needs warm-up data before quarantine. A known cost: Lovable's sender is noreply@, so replies to auth email go nowhere. jAIne wanted hello@ and the setup offered no choice. Parked as a question about a reply-to. REJECTED: Resend SMTP for auth (not possible on Lovable Cloud); one shared provider for both projects' auth (each Lovable project owns its own email subdomain).
+REPLACES: The 12-06 planning-chat plan of Resend for auth email
+STATUS: DRAFT — receiving verified over the real route 12-06; sending pending notify.theemberhold.com verification and the six-provider test
+---
+DECISION: jAIne operates vendor dashboards directly, Lovable included, in the built-in browser. Scott stays the judge on the glass. The fence: account creation, sign-ins, terms and secrets are Scott's; every account-setting change gets an explicit go; auto-accept stays off for any security surface or supabase/ work; no "Fix all" on security findings without review.
+DATE: 2026-12-06
+WHY: In the email session jAIne ran Porkbun, Cloudflare, Google Admin, Resend and Lovable herself, and a job planned for hours took about an hour. The charter loop has Scott running each prompt in Lovable. That step was relay labor, not judgment. The judgment steps stay with Scott: visual verdicts, approvals, secrets. Two guardrails held in practice. A safety check blocked a settings change Scott hadn't explicitly approved, which was correct. And jAIne never handled the Resend key. One cost surfaced: a Lovable setup button auto-sent an agent run with no warning, so vendor flows may spend credits. REJECTED: keeping the copy-paste relay (costs Scott time and adds nothing); unfenced autonomy (security and secrets need a human gate). The charter's loop diagram changes once this locks.
+REPLACES: Nothing — new decision. Amends session-protocol's loop on lock.
+STATUS: DRAFT — pending the first supervised Lovable prompt run submitted by jAIne
+---
+DECISION: Emberhold's baseline Lovable spend is about 2 credits a day on "Run," independent of build activity.
+DATE: 2026-12-06
+WHY: The 30-day usage chart shows about 2 Run credits every day back to Nov 7, including days with no building: about 50 credits in 30 days. Build (purple) shows only on days the agent works. The likely cause is Lovable Cloud runtime; that's an inference, not verified. It constrains the beta: more households probably means more Run. Check the category breakdown before recruiting.
+REPLACES: Nothing — new decision
+STATUS: NOTED
+
+---
 DECISION: The timezone heal is LOCKED. "Today" follows the household's timezone, not the device's, and it held while the family was in São Paulo.
 DATE: 2026-11-04
 WHY: The heal was DRAFT pending proof from a non-Pacific device. Scott was in São Paulo for the whole Brazil trip; asked twice (10-08, 10-13), answered 11-04: the family opened Emberhold there and, as Scott remembers it, "today" was right. Locked on that recollection rather than waiting for another trip, because the cost of being wrong is one visible bug that reopens this entry, and the cost of waiting is an indefinitely open DRAFT for a fix that appears to work. REOPEN TRIGGER: any report of a wrong "today," a bounty landing on the wrong day, or a week boundary misfiring for a household outside Pacific time. The first non-Pacific beta household is the natural second test.
