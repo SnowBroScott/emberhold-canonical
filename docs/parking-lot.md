@@ -11,7 +11,7 @@ Four buckets. **Inbox** is untriaged. **NOW** is the next work. **NEXT** is soon
 
 **THE SCREEN COPY PASS** is its own running section below. It is a review inventory, not a backlog item.
 
-⚠️ **THE PHASE BOUNDARY MOVED 2026-09-11.** Gate E (closed beta) runs ahead of Gate C (money and paperwork). **Beta-grade work — the email domain, a short true privacy policy, PostHog — is NOW.** Stripe, the Founding Guildhall build, refunds, tax and full COPPA posture stay in LATER until the beta has reported.
+⚠️ **THE PHASE BOUNDARY MOVED 2026-09-11.** Gate E (closed beta) runs ahead of Gate C (money and paperwork). **Beta-grade work is NOW: finishing the email domain (mostly done 12-06), a short true privacy policy, and PostHog.** Stripe, the Founding Guildhall build, refunds, tax and full COPPA posture stay in LATER until the beta has reported.
 
 ---
 
@@ -28,6 +28,9 @@ Four buckets. **Inbox** is untriaged. **NOW** is the next work. **NEXT** is soon
 - **Split-twin bounties.** Four bounties were re-created instead of edited and now exist twice with different values: Empty Dishwasher (5 and 10), Vacuum and Mop Garage (15 and 25), Mop downstairs / Mop Downstairs, Vacuum downstairs / "Vaccuum Downstairs." **Their history and last-done dates are split.** Retire one of each pair.
 - **Test bounties pollute real history.** `testing approve`, `Testing retired`, `testing the dailies`, `really REALLY testing weekly`, `Give Mia embers for testing` all appear in the 90-day report and will appear in recaps and category counts. **10-13: confirmed live. "test celebration +1" sits in Cade's verified recap week.** Promoted to OPEN in status: before the beta, not the pre-production sweep.
 - **A duplicate on Mia's Quick Add (10-13).** "Refill Pre-Workout +20" and "Pre-workout refill +10," adult chores on a kid's quick bar. Depends on whether Quick Add is household-wide (see OPEN DECISIONS).
+- **Emberhold burns about 2 Lovable credits a day on "Run" (12-06).** The usage chart shows it every day back to Nov 7, including idle days: about 50 credits in 30 days. **Likely Lovable Cloud runtime (a guess, not verified).** More beta families probably means more Run. Check "By category" and Lovable's Cloud usage docs before recruiting.
+- **Tighten DMARC after warm-up (12-06).** It's `p=none` with reports to hello@. Move to `quarantine` once the reports show Google, Resend and Lovable all aligned.
+- **Auth email replies go nowhere (12-06).** Lovable sends from `noreply@notify.theemberhold.com`, and the setup offered no reply-to. jAIne wanted hello@ so beta replies land in the hub. **Check whether Lovable's auth settings allow a reply-to.**
 - **Watch: rolodex legibility with mixed item types (10-14).** The wall's header rolodex now flips calendar entries, campaigns, the 48-hour reel and the weekly recap. **Live with it a week.** If a replay can't be told from an event at a glance, the fix is a small type marker on each flip, not a second rolodex.
 
 ---
@@ -79,6 +82,7 @@ Four buckets. **Inbox** is untriaged. **NOW** is the next work. **NEXT** is soon
 - **🟠 IS `kids-only` A DEAD AUDIENCE VALUE?** One grouped read settles it. **Do not kill it on 92%.**
 - **🟠 DOES THE WALL WANT AN AUDIENCE BADGE? AND DO KEEPER BOARDS?** Scott's eye. **10-14 sharpened it:** Scott couldn't tell whether any bounty was parents-only, because nothing shows audience. jAIne's lean: **a small badge on Keeper boards only.** A Kin should never see a hint that something is hidden; a Keeper who can't tell "everyone" from "parents-only" is how a surprise ends up on the wall. Nothing needs it before the beta.
 - **🟠 LISTS ONE-INPUT: TOP OR BOTTOM?** The merge is decided (DRAFT); the position isn't. **jAIne's lean: bottom.** It's in thumb reach, beside the keyboard, already on every list. Rebalance it (input full-width, destination as a slim line above) rather than enlarge it. **The case for top:** the top bar already looks the way Scott wants the bar to look. **The one call the prompt depends on.**
+- **🟠 DUNGEONS' EMAIL SUBDOMAIN.** Emberhold's Lovable project owns `notify.theemberhold.com`. Dungeons is a separate Lovable project, so it almost certainly needs its own subdomain. **jAIne's lean: `quest.theemberhold.com`.** Decide when Dungeons' auth email gets set up.
 - **🟠 IS QUICK ADD HOUSEHOLD-WIDE BY DESIGN?** Mia's bar shows two adult pre-workout chores. If household-wide, it's only a duplicate to retire. If it should be per-profile, it's a fix.
 - **🟠 SHOULD LISTS GET AN AUDIENCE FLAG?** jAIne's lean: leave it.
 - **🟠 DOES A NULL `series_id` DESERVE ITS OWN EMPTY STATE?** Depends on the unreported backfill count.
@@ -100,7 +104,8 @@ Four buckets. **Inbox** is untriaged. **NOW** is the next work. **NEXT** is soon
 
 ## NOW (this is the next work)
 
-- **🔴 THE EMAIL DOMAIN SESSION.** One session, two payoffs. **(1)** A provider. **(2)** theemberhold.com verified with SPF, DKIM and DMARC at the registrar, Scott's step. **(3)** Auth email pointed at the new provider, **the step people forget.** **(4)** A ping to Scott when a row lands in `beta_signups`, skipping honeypot catches. **Verify across all six providers, especially the one that spams today.** *Inspect any NS-record request before pasting.*
+- **🔴 FINISH THE EMAIL DOMAIN.** Done 12-06: DNS on Cloudflare, receiving, Resend verified, Lovable Emails set up (verifying). **Left: (1)** confirm notify.theemberhold.com shows verified in Lovable → More → Emails. **(2)** One bundled Lovable prompt: brand the auth emails (signup, reset, magic link), add the `beta_signups` ping to Scott via Resend (key into Lovable Secrets; skip honeypot catches), and remove the "Dungeons link test (temporary)" section. **(3)** The six-provider test, especially the one that spams today. *The NS request did come (12-06): `notify.` delegated to Lovable, inspected, safe.*
+- **🔴 REVIEW THE "2 CRITICAL FINDINGS" BANNER.** Read both before any fix. Never "Fix all" blind.
 - **🔴 A SHORT PRIVACY POLICY THAT IS TRUE.** Must name `flock.js`. Beta-grade.
 - **🔴 POSTHOG.** Day 8 is Gate E's entire exit criterion.
 - ✅ ~~WATCH THE WEEKLY RECAP~~ and ✅ ~~CONFIRM THE TWO UNREPORTED 10-08 PROMPTS RAN~~ — **both closed on the glass 10-13/14.** See status.
